@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aayush Madaan | Modern Web Developer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #020617;
+            --card-bg: rgba(15, 23, 42, 0.8);
+            --primary-neon: #00f2ff;
+            --secondary-neon: #7000ff;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --radius: 20px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: var(--bg-dark); 
+            color: var(--text-main); 
+            line-height: 1.6;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(112, 0, 255, 0.1) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(0, 242, 255, 0.1) 0%, transparent 40%);
+        }
+
+        .container { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
+        
+        section { 
+            padding: 100px 0; 
+            opacity: 0; 
+            transform: translateY(30px); 
+            transition: var(--transition); 
+        }
+        
+        section.visible { opacity: 1; transform: translateY(0); }
+
+        /* Typography */
+        h1, h2, h3 { color: var(--white); font-weight: 700; letter-spacing: -0.02em; }
+        
+        .section-tag { 
+            text-transform: uppercase; 
+            font-size: 0.8rem; 
+            font-weight: 700; 
+            color: var(--primary-neon); 
+            letter-spacing: 0.2em; 
+            margin-bottom: 12px; 
+            display: block;
+            text-shadow: 0 0 10px rgba(0, 242, 255, 0.5);
+        }
+        
+        /* Neon UI Elements */
+        .btn { 
+            display: inline-flex; 
+            align-items: center; 
+            justify-content: center; 
+            padding: 14px 32px; 
+            border-radius: 50px; 
+            font-weight: 600; 
+            text-decoration: none; 
+            transition: var(--transition); 
+            cursor: pointer; 
+            font-size: 0.95rem; 
+        }
+
+        .btn-primary { 
+            background: linear-gradient(135deg, var(--primary-neon), var(--secondary-neon));
+            color: #000; 
+            border: none;
+        }
+
+        .btn-primary:hover { 
+            transform: translateY(-3px); 
+            box-shadow: 0 0 25px rgba(0, 242, 255, 0.6);
+        }
+
+        .btn-outline { 
+            background: transparent; 
+            border: 1px solid var(--primary-neon); 
+            color: var(--primary-neon); 
+        }
+
+        .btn-outline:hover { 
+            background: rgba(0, 242, 255, 0.1);
+            box-shadow: inset 0 0 10px rgba(0, 242, 255, 0.2);
+        }
+
+        /* Hero Section */
+        .hero { 
+            height: 90vh; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center;
+            text-align: center;
+        }
+        
+        .hero h1 { 
+            font-size: clamp(2.5rem, 8vw, 5rem); 
+            margin-bottom: 24px; 
+            line-height: 1;
+            background: linear-gradient(to bottom, #fff, #94a3b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p { 
+            font-size: 1.2rem; 
+            color: var(--text-muted); 
+            max-width: 600px; 
+            margin: 0 auto 40px; 
+        }
+
+        /* Project Glass Cards */
+        .grid { 
+            display: grid; 
+            grid-template-columns: repeat(2, 1fr); 
+            gap: 30px; 
+            margin-top: 50px; 
+        }
+
+        .card { 
+            background: var(--card-bg); 
+            border-radius: var(--radius); 
+            overflow: hidden; 
+            border: 1px solid rgba(255, 255, 255, 0.1); 
+            transition: var(--transition); 
+            display: flex; 
+            flex-direction: column;
+            backdrop-filter: blur(10px);
+        }
+
+        .card:hover { 
+            border-color: var(--primary-neon);
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 15px rgba(0, 242, 255, 0.2);
+        }
+
+        .card-preview { 
+            height: 200px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            font-weight: 700; 
+            font-size: 1.5rem; 
+            letter-spacing: 2px;
+        }
+        
+        .card-body { padding: 30px; flex-grow: 1; display: flex; flex-direction: column; }
+        .card h3 { font-size: 1.4rem; margin-bottom: 12px; color: #fff; }
+        .card p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 24px; }
+
+        /* Contact Section */
+        .contact-wrapper { 
+            max-width: 500px; 
+            margin: 50px auto 0; 
+            padding: 40px; 
+            border-radius: var(--radius); 
+            background: var(--card-bg); 
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        input, textarea { 
+            width: 100%; 
+            padding: 16px; 
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1); 
+            border-radius: 12px; 
+            margin-bottom: 20px; 
+            color: white;
+            font-family: inherit;
+            transition: var(--transition);
+        }
+
+        input:focus, textarea:focus { 
+            outline: none; 
+            border-color: var(--primary-neon); 
+            box-shadow: 0 0 15px rgba(0, 242, 255, 0.3);
+        }
+
+        footer { 
+            padding: 60px 0; 
+            text-align: center; 
+            color: var(--text-muted); 
+            font-size: 0.9rem; 
+        }
+
+        @media (max-width: 768px) { 
+            .grid { grid-template-columns: 1fr; } 
+            .hero { padding-top: 60px; }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero visible">
+        <div class="container">
+            <span class="section-tag">Aayush Madaan Portfolio</span>
+            <h1>Modern Web Solutions</h1>
+            <p>I build high-performance, neon-infused websites for businesses that want to stand out in the digital age.</p>
+            <div style="display: flex; gap: 15px; justify-content: center;">
+                <a href="#work" class="btn btn-primary">View Projects</a>
+                <a href="#contact" class="btn btn-outline">Let's Talk</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="work" class="container">
+        <span class="section-tag">Case Studies</span>
+        <h2>Live Deliveries</h2>
+        <div class="grid">
+            <div class="card">
+                <div class="card-preview" style="background: #000; color: var(--primary-neon); text-shadow: 0 0 20px var(--primary-neon);">NEON ROYAL</div>
+                <div class="card-body">
+                    <h3>Neon Royal</h3>
+                    <p>A high-impact landing page with vibrant aesthetics and sleek layout.</p>
+                    <a href="https://aayushmadaan2014-star.github.io/neonroyal/index6.html" target="_blank" class="btn btn-outline" style="width: 100%;">Explore Project</a>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-preview" style="background: linear-gradient(45deg, #1e1b4b, #312e81); color: #fff;">DEMO SITE</div>
+                <div class="card-body">
+                    <h3>Business Demo</h3>
+                    <p>Clean structural architecture designed for modern corporate navigation.</p>
+                    <a href="https://aayushmadaan2014-star.github.io/Demo/" target="_blank" class="btn btn-outline" style="width: 100%;">Explore Project</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="container">
+        <div style="text-align: center;">
+            <span class="section-tag">Inquiry</span>
+            <h2>Start a Project</h2>
+            <p style="color: var(--text-muted);">Fill out the form to send an email directly to me.</p>
+        </div>
+        <div class="contact-wrapper">
+            <form id="portfolioContact">
+                <input type="text" id="senderName" placeholder="Full Name" required>
+                <input type="email" id="senderEmail" placeholder="Email Address" required>
+                <textarea id="senderMessage" rows="5" placeholder="How can I help your business grow?" required></textarea>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Transmit Message</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Aayush Madaan. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Form Submission - Opens Email App and stays on page
+        document.getElementById('portfolioContact').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('senderName').value;
+            const email = document.getElementById('senderEmail').value;
+            const message = document.getElementById('senderMessage').value;
+            
+            const subject = encodeURIComponent("Project Inquiry from " + name);
+            const body = encodeURIComponent("Name: " + name + "\nEmail: " + email + "\n\nMessage:\n" + message);
+            
+            window.location.href = `mailto:aayushmadaan2014@gmail.com?subject=${subject}&body=${body}`;
+            
+            alert("Email client initiated. I'll get back to you soon!");
+            this.reset();
+        });
+
+        // Scroll Animation
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.15 });
+
+        document.querySelectorAll('section').forEach(section => observer.observe(section));
+    </script>
+</body>
+</html>
